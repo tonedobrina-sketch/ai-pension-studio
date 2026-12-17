@@ -1,6 +1,6 @@
 # AI Pension Studio – zasnova
 
-[Opis projekta](README.md) opredeljuje aplikacijo za pokojninsko svetovanje v Sloveniji s podporo umetne inteligence. Spodnja zasnova je predlog za razpravo. Obseg prve izdaje še ni potrjen.
+[Opis projekta](README.md) opredeljuje aplikacijo za pokojninsko svetovanje v Sloveniji s podporo umetne inteligence. Prva uporabna izdaja je namenjena posameznikom pred upokojitvijo. Poleg pregledanih razlag in priprave na posvet vključuje informativni izračun najzgodnejšega datuma starostne upokojitve in sprotno poenostavitev pregledanih razlag z AI. [Demonstracija](FEATURES.md) prikazuje le del tega obsega.
 
 ## Komu pomagamo
 
@@ -16,8 +16,8 @@ Aplikacija naj razloži, zakaj je pomembna vrsta evidentirane dobe, pokaže ustr
 
 Po uporabi zna oseba s svojimi besedami pojasniti ključni pojem, najti vir in navesti naslednji korak. To preverimo na uporabniškem preizkusu z izmišljenim primerom. Posebej preverimo, ali oseba razume, da lahko o njeni pravici uradno odloči le pristojni organ.
 
-## Odločitve pred razvojem
+## Odgovornost za vsebine
 
-- Ali je prvi uporabnik posameznik ali strokovni svetovalec?
-- Kdo bo odgovoren za strokovni pregled vsebin in spremljanje sprememb zakonodaje?
-- Ali naj prva izdaja poleg razlag vključuje tudi osebne izračune? [Predlog razvoja](FEATURES.md) jih obravnava kot poznejšo možnost.
+Nosilec projekta spremlja spremembe predpisov in potrjuje pravne vsebine. Agent pripravi predlog z viri, izpostavi nejasnosti in označi, kaj še čaka na potrditev. Odločitev o vključitvi izračunov v prvo izdajo sama po sebi ne potrjuje nobene formule ali posameznega rezultata.
+
+Nosilec projekta pred uporabo evidentira strokovno potrditev posamezne različice zakonskih pravil, pripadajoče vire in datum potrditve. Ob spremembi pravila je potrebna ponovna potrditev spremenjene različice. Najzgodnejši datum določi izključno programski modul. AI pomaga razumeti, kako so uporabljena pravila vplivala na rezultat.
