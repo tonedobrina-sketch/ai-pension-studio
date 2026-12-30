@@ -1,6 +1,6 @@
 # Načrt implementacije prvega računskega modula
 
-**Status načrta.** Nosilec projekta je potrdil načrt in izvedbo samostojnega paketa JavaScript na podlagi strokovne specifikacije **1.0**. [Potrjena specifikacija 1.0](PREDLOG_USKLAJENE_SPECIFIKACIJE_ZPIZ-2O.md) · [Arhitektura](ARCHITECTURE.md) · [Matrika testnih primerov](PREGLED_SPECIFIKACIJ_ZPIZ-2O.md)
+**Status načrta.** Nosilec projekta je potrdil načrt in izvedbo samostojnega paketa JavaScript na podlagi strokovne specifikacije **1.0**. Dejanska izvedba in preizkusi so zapisani v poročilu. [Poročilo o implementaciji](POROCILO_IMPLEMENTACIJE_RACUNSKEGA_MODULA.md) [Potrjena specifikacija 1.0](PREDLOG_USKLAJENE_SPECIFIKACIJE_ZPIZ-2O.md) · [Arhitektura](ARCHITECTURE.md) · [Matrika testnih primerov](PREGLED_SPECIFIKACIJ_ZPIZ-2O.md)
 
 ## 1. Obseg prvega modula
 

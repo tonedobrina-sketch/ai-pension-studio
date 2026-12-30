@@ -1,6 +1,6 @@
 # AI Pension Studio – potrjena strokovna specifikacija 1.0
 
-Nosilec projekta je potrdil različico **1.0** kot podlago za razvoj prvega računskega modula. Datotečno ime je ohranjeno zaradi obstoječih povezav. Načrt izvedbe je potrjen. [Načrt implementacije](NACRT_IMPLEMENTACIJE_RACUNSKEGA_MODULA.md)
+Nosilec projekta je potrdil različico **1.0** kot podlago za razvoj prvega računskega modula. Datotečno ime je ohranjeno zaradi obstoječih povezav. Načrt izvedbe je potrjen. [Načrt implementacije](NACRT_IMPLEMENTACIJE_RACUNSKEGA_MODULA.md) · [Poročilo o izvedbi](POROCILO_IMPLEMENTACIJE_RACUNSKEGA_MODULA.md)
 
 Specifikacija združuje strokovno prilogo *AI_Pension_Studio_ZPIZ-2O_strokovna_specifikacija.md* v različici 1.0, obstoječi opis standardnega primera in odločitve, ki jih je lastnik pravil potrdil po pregledu. Status posameznega pravila je ločen od obsega izdaje. Usmeritve V1–V14 in poznejša strokovna dopolnitev so vključene v pravila in pričakovane rezultate. Na koncu so navedeni le podprimeri, ki še zahtevajo strokovno potrditev. [Obstoječi projektni opis](SPEC_STAROSTNA_UPOKOJITEV.md) · [Primerjava in pregled vseh 67 testov](PREGLED_SPECIFIKACIJ_ZPIZ-2O.md)
 
