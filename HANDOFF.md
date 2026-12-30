@@ -1,37 +1,28 @@
 # AI Pension Studio – predaja projekta
 
-**Trenutna naloga je dokumentacijska.** Uporabnik je izrecno odložil razvoj računskega modula. Do novega naročila ne spreminjaj kode, ne začni implementacije in ne objavljaj aplikacije kot javne spletne strani. Z uporabnikom komuniciraj v slovenščini.
+**Trenutno stanje.** Uporabnik je potrdil specifikacijo 1.0, načrt, samostojni paket JavaScript in odpravo 12 ugotovitev revizije CTO. Popravki so v jedru **1.0.1**. Podatkovna pogodba je **1.0**, potrjeni katalog **si-zpiz2o-1.0.0**. Pred integracijo ali objavo je potrebna nova uporabnikova potrditev. [Poročilo o popravkih](POROCILO_POPRAVKOV_RACUNSKEGA_JEDRA.md) · [Prvotna implementacija](POROCILO_IMPLEMENTACIJE_RACUNSKEGA_MODULA.md)
 
 ## Kje začeti
 
-Repozitorij je [tonedobrina-sketch/ai-pension-studio](https://github.com/tonedobrina-sketch/ai-pension-studio). Ob predaji sta lokalna veja `work` in oddaljena `main` kazali na `fb991e6`. V delovni mapi je šest pozneje dopolnjenih dokumentov. Te dopolnitve in ta predaja še niso vključene v navedeni commit. Svež klon te različice zato vsebuje starejši načrt, kjer so osebni izračuni še opisani kot poznejša možnost.
-
-Najprej preveri `git status -sb`, `git log -1 --oneline` in `git diff`. Ohrani lokalne spremembe. Preberi [navodila za agente](AGENTS.md), [zasnovo in odgovornosti](CONCEPT.md), [merila sprejema](FEATURES.md), [arhitekturo](ARCHITECTURE.md), [uporabniške poti](UI_UX.md) in [varstvo podatkov](SECURITY.md).
+1. Preveri `git status -sb`, `git log -1 --oneline` in `git diff`. Ob predaji je lokalni `HEAD` na `42ea68a`. Računski paket in novejša dokumentacija so v delovni mapi. [Repozitorij](https://github.com/tonedobrina-sketch/ai-pension-studio)
+2. Za račun upoštevaj potrjeno specifikacijo 1.0 in testno matriko. Starejši opis standardnega primera dokumentira izhodišče. [Specifikacija 1.0](PREDLOG_USKLAJENE_SPECIFIKACIJE_ZPIZ-2O.md) · [Matrika testov](PREGLED_SPECIFIKACIJ_ZPIZ-2O.md) · [Starejši opis](SPEC_STAROSTNA_UPOKOJITEV.md)
+3. Za uvoz, vhodne podatke in različice uporabi dokumentacijo paketa. Meje odjemalcev in ločitev osebnega izračuna od AI določa arhitektura. [Paket](packages/pension-engine/README.md) · [Arhitektura](ARCHITECTURE.md) · [Navodila za agente](AGENTS.md) · [Varstvo podatkov](SECURITY.md)
 
 ## Kaj deluje
 
-[Prototip](web/index.html) je samostojna slovenska stran s tremi temami o vrstah dobe. Leti 2025 in 2026 prikazujeta izmišljene primere, 2024 pa manjkajočo vsebino. Letnice ne označujejo veljavnosti zakonov. Uporabnik lahko odpre vnaprej pripravljeno poenostavitev, izbere vprašanja za ZPIZ in jih kopira. Osvežitev izbriše izbor. Povezavi vodita na začetni strani ZPIZ in PISRS.
+- Jedro lokalno izračuna najzgodnejši datum pogojev po starostnih poteh A in B ter podprto predčasno pot. Ločeno presodi uveljavitev in izplačevanje, odmerni odstotek, ugodnejše vrednotenje, malus in podprto izplačilo 40 % oziroma 20 %.
+- Različico kataloga določi odjemalec. Polje `versions.catalogContent` omogoča preveriti tudi identiteto njegove vsebine med okolji. Polje `trace` vsebuje zakonski vir, uporabljeno časovno različico, relevantni dan in ključne računske korake. Javni brezplačni in profesionalni odjemalec uporabljata isto pogodbo. Osebni vnosi, rezultati in iz njih izpeljane oznake ostanejo lokalni.
+- Pri D12 je prvi datum **10. 11. 2034**, njegova odmera pa **73,75 %**. Ob poznejši uveljavitvi **10. 2. 2035** je odmera **76,00 %**, tudi če je posebej podan potrjeni presek že ovrednotenih blokov na 1. 1. 2035. [Potrjeni izidi D12](PREDLOG_USKLAJENE_SPECIFIKACIJE_ZPIZ-2O.md#5-potrjeni-popravki-testov-in-merila-prikaza)
+- Statična demonstracija prikazuje izmišljene primere, pripravljene razlage in vprašanja za ZPIZ. Od nje je računski paket ločen. [Prototip](web/index.html)
 
-Prototip še nima strokovno potrjenega kataloga pravil, osebnega izračuna, strežniškega API-ja ali povezave z modelom AI. Učnih primerov ne uporabljaj kot pravni vir ali pričakovani rezultat testa izračuna.
+## Kako preveriti
 
-## Lokalni zagon in preverjanje
+Paket zaženi z ukazom `npm test --prefix packages/pension-engine` iz korena repozitorija. Uspelo je **126/126** testov, med njimi vseh **83** strokovnih primerov. Zbirka vključuje trajne teste za 12 ugotovitev revizije CTO. Za ponovitev preizkusa v Chromiu brez povezave zaženi `python packages/pension-engine/test/browser_smoke.py`. Node.js in Chromium za isti sintetični primer preverita enak izid in pravno sled. [Rezultati in pokritost](POROCILO_POPRAVKOV_RACUNSKEGA_JEDRA.md#preverjanja)
 
-Iz korena projekta zaženi `python -m http.server 3000 --bind 127.0.0.1 --directory web`. V brskalniku na istem računalniku odpri `http://127.0.0.1:3000/`. Strežnik morda po ponovnem zagonu okolja ne bo več deloval.
+Za prikaz demonstracije iz korena zaženi `python -m http.server 3000 --bind 127.0.0.1 --directory web`. V ločenem terminalu uporabi `python test_demo.py`. Test uporablja Python 3, Playwright in `chromium` na poti PATH. Ob predaji je izpisal `OK`. [Test prototipa](test_demo.py)
 
-V drugem terminalu iz korena zaženi `python test_demo.py`. [Test](test_demo.py) zahteva Python 3, paket Playwright in ukaz `chromium` na poti PATH. Pri prejšnjem preverjanju je izpisal `OK`. Preverja teme, poenostavitve, izbor in kopiranje vprašanj, ročno kopiranje, ponastavitev, manjkajoč primer, število povezav in širino strani na štirih velikostih zaslona. Pravna pravilnost, dostopnost po WCAG 2.2 AA in zasebnost prihodnjih integracij ostajajo ločena preverjanja.
+## Odprta strokovna podprimera in nadaljnji obseg
 
-## Potrjeni obseg prve uporabne izdaje
-
-- **Uporabniki in rezultat.** Posamezniki pred upokojitvijo želijo informativni najzgodnejši datum starostne upokojitve ter preostala leta, mesece in dni od prikazanega dneva izračuna. Prikaži predpostavke, odločilne pogoje, različico pravil, vire in pot do ZPIZ. O pravicah odloča pristojni organ. Znesek pokojnine, uvoz dokumentov in trajni profili so zunaj obsega.
-- **Pravila.** Datum določa izključno lokalni programski modul po strokovno potrjenih zakonskih pravilih. Pri enakih vhodih in različici pravil mora vrniti enak izid. Upoštevaj že sprejete prihodnje spremembe od začetka njihove uporabe in prehodne določbe. Nesprejete predloge izključi.
-- **Posebne okoliščine.** Obravnavaj otroke, vojaški rok, delo pred 18. letom, delo v tujini in druge relevantne okoliščine, tudi v kombinacijah. Če podatki manjkajo, si nasprotujejo ali pravila primera ne pokrivajo, umakni tudi prejšnji rezultat. Brez datuma, približka ali odštevanja pojasni omejitev in predlagaj dopolnitev ali vprašanje za ZPIZ.
-- **Zasebnost.** Ročni vnosi in izidi ostanejo v pomnilniku brskalnika brez trajne hrambe. Prepreči razkritje prek omrežnih zahtev, oznak izbranih pravil, dnevnikov, analitike in naslovov URL. Za razvoj in teste uporabljaj izmišljene podatke.
-- **AI.** Model sproti poenostavlja pregledane javne razlage. Brskalnik jih lokalno poveže z izračunom. Model ne prejme osebnih vnosov ali izida, ne izbira pravil in ne določa datuma. Ob izpadu ali izmišljenem datumu v odgovoru ohrani izračun in pregledano osnovno pojasnilo.
-
-## Predlagani naslednji korak brez programiranja
-
-Pripravi specifikacijo pravil za pregled, če uporabnik naroči nadaljevanje. Nosilec projekta je prevzel spremljanje zakonodaje in potrjevanje vsebin. Potrjen obseg izdelka še ne pomeni potrditve katerekoli formule.
-
-1. Pri [PISRS](https://pisrs.si/) in [ZPIZ](https://www.zpiz.si/) preveri besedila za ustrezna obdobja. Za vsako pravilo zabeleži neposredni vir, člen, različico, obdobje uporabe, prehodne določbe, potrebne vnose, izjeme, datum pregleda in stanje strokovne potrditve.
-2. Z nosilcem projekta razjasni še nepokrite kombinacije okoliščin, ravnanje ob že doseženem datumu ter način štetja preostalega časa ob koncu meseca in v prestopnem letu. Ponudnik AI in gostovanje še nista izbrana.
-3. Pripravi neodvisno preverjene pričakovane izide za dan pred spremembo, na dan spremembe in dan po njej. Vključi tudi nepodprte primere, izpad AI in preverjanje, da osebni podatki ne zapustijo brskalnika.
+- Kompleksna zgodovina s prekinitvami in nepotrjenim nedopolnjenim blokom vrne strokovni status za odvisno odmero. Nesporna doba se ohrani.
+- Rojstvo 29. februarja ostane pravno odprto, kadar izbira dneva dopolnitve starosti spremeni prvi datum upokojitve. Jedro vrne tehnični kandidat in ga označi za strokovno preveritev.
+- Povezava jedra z dejanskima odjemalcema je integracijski korak. Izračun po predhodnih predpisih, izračun znižanja starosti ter ponovna vključitev po polni pokojnini imajo ločen obseg. Za pokojninsko osnovo, višino pokojnine in finančno optimizacijo bodo pripravljene samostojne strokovne specifikacije. [Odprti podprimeri v specifikaciji](PREDLOG_USKLAJENE_SPECIFIKACIJE_ZPIZ-2O.md#vprašanja-za-potrditev)

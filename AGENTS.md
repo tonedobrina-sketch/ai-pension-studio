@@ -4,12 +4,18 @@
 
 AI Pension Studio pomaga ljudem v Sloveniji razumeti pogoje za starostno upokojitev, preveriti uradne vire in se pripraviti na posvet z ZPIZ. Uporabniku jasno povej, kje se informativna razlaga konča in kdaj mora o njegovi pravici odločiti pristojni organ.
 
+## Veljavna podlaga za računski modul
+
+Nosilec projekta je potrdil [strokovno specifikacijo 1.0](PREDLOG_USKLAJENE_SPECIFIKACIJE_ZPIZ-2O.md). Ta določa pravila in obseg prvega računskega modula. Ob razlikah med starejšimi opisi računskih funkcij in specifikacijo velja specifikacija 1.0. Stanje izvedbe in potrebne odobritve spremljaj v [predaji](HANDOFF.md).
+
+Uporabnik je potrdil načrt in samostojni paket JavaScript. Jedro, katalog in 83 avtomatiziranih referenčnih primerov so v paketu. Ohrani potrjena pričakovanja, vključno s statusi strokovnega pregleda. Zaprtih strokovnih odločitev in potrjenih testnih izidov ne spreminjaj samostojno. [Paket](packages/pension-engine/README.md) · [Načrt implementacije](NACRT_IMPLEMENTACIJE_RACUNSKEGA_MODULA.md)
+
 ## Pravila razvoja
 
 - Pred posegom preveri stanje repozitorija in preberi ustrezna poglavja [zasnove](CONCEPT.md), [načrta funkcij](FEATURES.md) in [arhitekture](ARCHITECTURE.md). Loči predloge od potrjenih odločitev in že izvedenih funkcij.
 - Spremembe omeji na nalogo. Ohrani obstoječe delo drugih. Pri dokumentacijskih nalogah ne spreminjaj kode. Na obstoječe razlage se sklicuj s povezavami.
 - Besedila za uporabnike piši v jasni slovenščini. Upoštevaj [smernice za uporabniški vmesnik](UI_UX.md) in cilj WCAG 2.2 AA.
-- Ohrani dostop do pregledane osnovne razlage tudi ob izpadu AI. Datum starostne upokojitve izračunaj izključno v brskalniku z vprogramiranimi in strokovno potrjenimi zakonskimi pravili. Osebnih vnosov in rezultatov ne shranjuj trajno in jih ne pošiljaj strežniku ali modelu AI.
+- Računsko jedro naj bo samostojen deterministični modul z isto pogodbo za javno brezplačno in profesionalno aplikacijo. Deluje brez odvisnosti od uporabniškega vmesnika, omrežja ali AI. Izračun poteka v brskalniku po strokovno potrjenih pravilih. Osebni vnosi, rezultati in iz njih izpeljane oznake ostanejo lokalni. Ohrani pregledano razlago tudi ob izpadu AI.
 
 ## Delo s prototipom
 
@@ -25,7 +31,7 @@ Test preverja osnovno pot skozi prototip. Ne potrjuje pravne pravilnosti, izrač
 - Vsako trditev o pogojih, rokih ali višini pravice preveri v besedilu predpisa za ustrezno obdobje na [PISRS](https://pisrs.si/) in preveri pojasnila [ZPIZ](https://www.zpiz.si/). Upoštevaj prehodne določbe. Navedi neposredno povezavo, člen ali razdelek, obdobje uporabe in datum pregleda.
 - Razlikuj med zavarovalno dobo, pokojninsko dobo in pokojninsko dobo brez dokupa. Iz skupnega števila let zaposlitve ne sklepaj o datumu upokojitve.
 - AI sme poenostaviti pregledano besedilo ob ohranitvi pogojev in izjem. Vire prevzemi iz pregledanega kataloga. Vsebine brez dejanskega strokovnega pregleda ne označi kot odobrene.
-- Ob manjkajočih podatkih ali nasprotujočih si virih izpusti nezanesljivo oceno, pojasni omejitev in predlagaj konkretno vprašanje za ZPIZ.
+- Za vsak rezultat zabeleži člen in odstavek, identifikator uporabljene različice pravila in kataloga, relevantni dan, predpostavke in odločilni korak. Sled ostane lokalna. Ob manjkajočih podatkih ali nasprotujočih si virih izpusti nezanesljivo oceno, pojasni omejitev in predlagaj konkretno vprašanje za ZPIZ. Kompleksna zgodovina s prekinitvami in pravno odločilni rojstni dan 29. februarja ostaneta napotitvi na strokovni pregled po specifikaciji.
 
 ## Osebni podatki in varnost
 
@@ -35,8 +41,8 @@ Test preverja osnovno pot skozi prototip. Ne potrjuje pravne pravilnosti, izrač
 
 ## Testiranje in zaključek
 
-1. Za spremenjeno vedenje dodaj ali posodobi teste po merilih sprejema. Zaženi ustrezne obstoječe projektne ukaze. Pri spremembah dokumentacije preveri povezave in skladnost navodil.
-2. Pri preverjanju [obsega izračuna](FEATURES.md) vključi že sprejeto prihodnjo spremembo, izključitev nesprejetega predloga in nepodprto kombinacijo okoliščin. Preveri tudi preostali čas ob koncu meseca in v prestopnem letu. Pri spremembi pravil preveri dan pred začetkom uporabe, prvi dan uporabe in dan po njem. Uporabi strokovno preverjene pričakovane rezultate. Preveri tudi manjkajoče in prekrivajoče se vire.
+1. Iz korena zaženi `npm test --prefix packages/pension-engine`. Za spremenjeno vedenje dodaj ali posodobi teste po merilih sprejema. Zaženi ustrezne obstoječe projektne ukaze. Pri spremembah dokumentacije preveri povezave in skladnost navodil.
+2. Pri preverjanju [obsega računskega modula](PREDLOG_USKLAJENE_SPECIFIKACIJE_ZPIZ-2O.md) vključi že sprejeto prihodnjo spremembo, izključitev nesprejetega predloga in nepodprto kombinacijo okoliščin. Preveri tudi preostali čas ob koncu meseca in v prestopnem letu. Pri spremembi pravil preveri dan pred začetkom uporabe, prvi dan uporabe in dan po njem. Uporabi strokovno preverjene pričakovane rezultate. Preveri tudi manjkajoče in prekrivajoče se vire.
 3. Pri spremembah AI preveri izpad storitve, izmišljeno navedbo vira, izpuščeno izjemo in morebitno razkritje podatkov. Po spremembi modela ali navodil pred objavo zagotovi strokovni pregled vzorčnih odgovorov.
 4. Pri spremembah vmesnika preveri uporabo s tipkovnico, bralnikom zaslona in pri 200-odstotni povečavi.
 5. Preglej končni seznam sprememb. Poročaj, kaj je uspelo, kaj je odpovedalo in katerih preverjanj nisi izvedel ter zakaj.
